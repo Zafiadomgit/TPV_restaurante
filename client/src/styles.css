@@ -3829,6 +3829,7 @@ h4,
 .k-modal {
   width: 100%;
   max-width: 720px;
+  max-height: calc(100vh - 80px); /* respaldo: Chrome antiguos sin min()/dvh */
   max-height: min(720px, calc(100dvh - 80px));
   background: var(--k-superficie);
   border: 1px solid var(--k-linea-media);
@@ -4468,6 +4469,7 @@ h4,
   font-weight: 700;
   /* El diseño usaba 104 px con "#116"; el ticket real lleva prefijo
      ("#A-116"), así que se baja para que entre en una línea. */
+  font-size: 72px; /* respaldo: Chrome antiguos sin clamp() */
   font-size: clamp(56px, 6.4vw, 84px);
   line-height: 1;
   white-space: nowrap;
@@ -4505,9 +4507,9 @@ h4,
 .k-recogida-listos--d2 { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
 .k-recogida-listos--d3 { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
 .k-recogida-listos--d4 { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 8px; }
-.k-recogida-listos--d2 .k-recogida-listo { height: 110px; font-size: clamp(30px, 2.9vw, 52px); }
-.k-recogida-listos--d3 .k-recogida-listo { height: 80px; font-size: clamp(22px, 2.1vw, 36px); border-radius: 14px; }
-.k-recogida-listos--d4 .k-recogida-listo { height: 60px; font-size: clamp(18px, 1.7vw, 28px); border-radius: 12px; }
+.k-recogida-listos--d2 .k-recogida-listo { height: 110px; font-size: 40px; font-size: clamp(30px, 2.9vw, 52px); }
+.k-recogida-listos--d3 .k-recogida-listo { height: 80px; font-size: 28px; font-size: clamp(22px, 2.1vw, 36px); border-radius: 14px; }
+.k-recogida-listos--d4 .k-recogida-listo { height: 60px; font-size: 22px; font-size: clamp(18px, 1.7vw, 28px); border-radius: 12px; }
 
 /* Recogida en pantallas o ventanas estrechas (p. ej. un monitor vertical):
    todo más compacto para que quepan muchos más números. */

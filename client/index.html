@@ -24,6 +24,30 @@
   </head>
   <body>
     <div id="root"></div>
+    <!--
+      Aviso si la app no llega a arrancar (navegador demasiado antiguo o un
+      error al cargar): en vez de una pantalla en blanco, se explica qué
+      hacer. ES5 a propósito para que funcione en cualquier navegador. Si la
+      app arranca, React vacía #root y el aviso nunca se ve.
+    -->
+    <script>
+      (function () {
+        var mostrado = false;
+        function aviso() {
+          var root = document.getElementById("root");
+          if (mostrado || !root || root.children.length) return;
+          mostrado = true;
+          root.innerHTML =
+            '<div style="font-family:sans-serif;max-width:560px;margin:15vh auto;padding:24px;text-align:center;color:#1f2933">' +
+            '<h1 style="font-size:28px;margin:0 0 12px">TPV California no ha podido arrancar</h1>' +
+            '<p style="font-size:18px;line-height:1.5;margin:0 0 20px">Es posible que el navegador de este equipo est\u00e9 desactualizado. ' +
+            'Actualiza Chrome y \u00abAndroid System WebView\u00bb desde la tienda de aplicaciones y vuelve a abrir esta p\u00e1gina.</p>' +
+            '<button onclick="location.reload()" style="font-size:18px;padding:12px 28px;border:0;border-radius:8px;background:#d1622f;color:#fff">Reintentar</button>' +
+            '</div>';
+        }
+        setTimeout(aviso, 20000);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
