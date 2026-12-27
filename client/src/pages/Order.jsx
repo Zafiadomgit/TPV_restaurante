@@ -637,6 +637,27 @@ export default function Order() {
           enviando={enviando}
         />
       </div>
+
+      {/* Solo en el móvil en vertical (ver "Móvil" en styles.css): ahí el
+          pedido queda debajo de los productos, así que esta barra fija
+          enseña el total y lleva hasta él. En el kiosco no se muestra. */}
+      {items.length > 0 && (
+        <div className="k-barra-pedido k-barra-pedido--movil">
+          <div className="k-barra-pedido-resumen">
+            <span className="k-mono-etiqueta">
+              {unidadesEnCarrito} {t(idioma, "productos")}
+            </span>
+            <span className="k-barra-pedido-total">{formatEuros(total)}</span>
+          </div>
+          <button
+            type="button"
+            className="k-boton-principal"
+            onClick={() => document.querySelector(".k-carrito")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          >
+            {t(idioma, "verMiPedido")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

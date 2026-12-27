@@ -5153,3 +5153,770 @@ h4,
   color: #fff;
   font-size: 0.85rem;
 }
+
+/* ==========================================================================
+   Móvil (a petición del cliente: tomar pedidos desde el teléfono, en
+   vertical y en horizontal). Todo va dentro de media queries que el kiosco
+   (1280 px o más, pantalla alta) nunca cumple, así que allí no cambia nada:
+   - vertical: hasta 767 px de ancho;
+   - horizontal: pantalla apaisada de 600 px de alto o menos.
+   Va al final del archivo para ganar a las reglas anteriores.
+   ========================================================================== */
+
+/* Barras fijas que solo existen en el móvil en vertical. */
+.k-barra-pedido--movil,
+.caja-barra-movil {
+  display: none;
+}
+
+/* ---- Común a vertical y horizontal ---- */
+@media (max-width: 767px), (orientation: landscape) and (max-height: 600px) {
+  /* Barra del personal: que quepa sin desbordar; el menú se desliza de
+     lado si no cabe. */
+  .topbar {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  .brand-logo {
+    height: 24px;
+  }
+
+  .topbar-derecha {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 0.6rem;
+  }
+
+  .topbar nav {
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .topbar nav a,
+  .topbar nav .nav-boton {
+    margin-left: 1rem;
+    padding: 0.4rem 0;
+  }
+
+  .btn-salir,
+  .btn-acceso {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .content {
+    padding: 0.75rem;
+  }
+
+  /* iOS amplía la página al tocar un campo con letra de menos de 16 px. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* ---- Kiosco ---- */
+  .k-cabecera {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+
+  .k-cabecera-izq {
+    gap: 10px;
+  }
+
+  .k-cabecera-acciones {
+    gap: 8px;
+  }
+
+  .k-cabecera-logo {
+    height: 22px;
+  }
+
+  .k-chip-servicio {
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+
+  .k-cabecera-espera {
+    font-size: 12px;
+  }
+
+  .k-boton-borde {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .k-titulo-pantalla {
+    font-size: 30px;
+    margin-bottom: 14px;
+  }
+
+  .k-categoria {
+    height: 160px;
+    border-radius: 14px;
+  }
+
+  .k-categoria-foto {
+    height: calc(100% - 64px);
+  }
+
+  .k-categoria-texto {
+    padding: 12px 14px;
+    gap: 3px;
+  }
+
+  .k-categoria-nombre {
+    font-size: 22px;
+  }
+
+  .k-barra-pedido {
+    padding: 10px 12px;
+    gap: 12px;
+  }
+
+  .k-barra-pedido-resumen {
+    gap: 10px;
+  }
+
+  .k-barra-pedido-total {
+    font-size: 26px;
+  }
+
+  .k-boton-principal,
+  .k-boton-principal--grande {
+    height: 48px;
+    padding: 0 20px;
+    font-size: 18px;
+  }
+
+  /* Menú: una sola zona que se desliza (antes los productos quedaban en
+     una caja diminuta) y las categorías en una fila que se desliza de lado. */
+  .k-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .k-chip {
+    flex: none;
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .k-productos {
+    gap: 10px;
+  }
+
+  .k-producto {
+    border-radius: 14px;
+  }
+
+  .k-producto-info {
+    padding: 10px 12px 12px;
+  }
+
+  .k-producto-nombre {
+    font-size: 19px;
+  }
+
+  .k-producto-desc {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .k-producto-pie {
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .k-producto-precio {
+    font-size: 21px;
+  }
+
+  .k-boton-anadir {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  .k-carrito {
+    border-radius: 14px;
+  }
+
+  .k-carrito-cabecera {
+    padding: 12px 14px 10px;
+  }
+
+  .k-carrito-titulo {
+    font-size: 22px;
+  }
+
+  .k-carrito-lineas {
+    padding: 4px 14px 10px;
+  }
+
+  .k-linea {
+    padding: 10px 0;
+  }
+
+  .k-linea-nombre {
+    font-size: 15px;
+  }
+
+  .k-linea-importe {
+    font-size: 19px;
+  }
+
+  .k-linea-controles {
+    margin-top: 8px;
+  }
+
+  .k-carrito-totales {
+    padding: 12px 14px 14px;
+  }
+
+  .k-total-final {
+    margin-top: 6px;
+    padding-top: 8px;
+    font-size: 22px;
+  }
+
+  .k-total-importe {
+    font-size: 30px;
+  }
+
+  .k-carrito-totales .k-boton-confirmar {
+    height: 52px;
+    margin-top: 10px;
+    font-size: 20px;
+  }
+
+  /* Ventanas (personalizar, complementos, confirmar). */
+  .k-overlay {
+    padding: 8px;
+  }
+
+  .k-modal {
+    max-height: calc(100vh - 16px);
+    border-radius: 16px;
+  }
+
+  .k-modal-cabecera {
+    padding: 14px 16px 12px;
+    gap: 12px;
+  }
+
+  .k-modal-titulo {
+    font-size: 26px;
+  }
+
+  .k-modal-sub {
+    font-size: 14px;
+  }
+
+  .k-modal-pie {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .k-personalizar-hero-texto {
+    padding: 0 16px 12px;
+    gap: 12px;
+  }
+
+  .k-personalizar-nombre {
+    font-size: 28px;
+  }
+
+  .k-personalizar-desc {
+    font-size: 14px;
+  }
+
+  .k-personalizar-precio {
+    font-size: 26px;
+  }
+
+  .k-personalizar-pasos {
+    padding: 14px 16px 0;
+  }
+
+  .k-paso {
+    margin-bottom: 16px;
+  }
+
+  .k-paso-nombre {
+    font-size: 21px;
+  }
+
+  .k-opciones {
+    gap: 8px;
+  }
+
+  .k-opcion {
+    height: 46px;
+    padding: 0 12px;
+  }
+
+  .k-opcion-nombre {
+    font-size: 15px;
+  }
+
+  .k-upsell-cuerpo {
+    padding: 14px 16px;
+  }
+
+  .k-confirmar {
+    padding: 22px 18px;
+  }
+
+  /* Asistente de menús. */
+  .menu-wizard-header {
+    height: 56px;
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .menu-wizard-punto {
+    width: 18px;
+  }
+
+  .menu-wizard-precio-parcial {
+    min-width: 0;
+    font-size: 22px;
+  }
+
+  .menu-wizard-paso {
+    padding: 18px 14px;
+  }
+
+  .menu-wizard-titulo {
+    font-size: 32px;
+  }
+
+  .menu-wizard-opciones {
+    margin-top: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .menu-wizard-opcion {
+    min-height: 100px;
+    border-radius: 14px;
+  }
+
+  .menu-wizard-opcion-nombre {
+    font-size: 21px;
+  }
+
+  .menu-wizard-opciones--fotos {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+
+  .menu-wizard-opcion--foto {
+    min-height: 0;
+    padding: 12px 10px;
+  }
+
+  .menu-wizard-resumen-lista {
+    margin: 16px 0;
+  }
+
+  .menu-wizard-footer {
+    padding: 10px 12px;
+  }
+
+  .menu-wizard-siguiente,
+  .menu-wizard-confirmar {
+    height: 52px;
+    font-size: 20px;
+  }
+
+  /* ---- Caja ---- */
+  .caja-titulo-row,
+  .caja-titulo-acciones {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .caja-botones-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .caja-boton-producto {
+    height: 72px;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .caja-ticket-panel {
+    padding: 0.8rem;
+    /* Más alto que la pantalla: pegado arriba no se podría llegar a los
+       botones de cobrar. */
+    position: static;
+  }
+
+  .qty-controls button {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+
+  .btn-remove {
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+/* ---- Vertical ---- */
+@media (max-width: 767px) {
+  .k-categorias {
+    padding: 14px 12px;
+  }
+
+  .k-categorias-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .k-menu {
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 10px 12px 14px;
+  }
+
+  .k-menu-area {
+    flex: none;
+    overflow: visible;
+    gap: 12px;
+  }
+
+  /* Las categorías se quedan a la vista mientras se baja por los productos. */
+  .k-chips {
+    position: -webkit-sticky;
+    position: sticky;
+    top: -10px;
+    z-index: 2;
+    margin: -10px -12px 0;
+    padding: 10px 12px 8px;
+    background: var(--k-fondo);
+  }
+
+  .k-productos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .k-carrito {
+    width: auto;
+    flex: none;
+    overflow: visible;
+  }
+
+  .k-carrito-lineas {
+    flex: none;
+    overflow: visible;
+  }
+
+  .k-barra-pedido--movil {
+    display: flex;
+  }
+
+  .k-barra-pedido--movil .k-boton-principal {
+    height: 44px;
+    font-size: 17px;
+  }
+
+  .k-bienvenida-panel {
+    margin: 0 auto;
+    max-width: calc(100% - 24px);
+    padding: 28px 22px 30px;
+    gap: 22px;
+    border-radius: 22px;
+  }
+
+  .k-bienvenida-logo {
+    width: 260px;
+    margin-left: -8px;
+  }
+
+  .k-bienvenida-titulo {
+    font-size: 40px;
+  }
+
+  .k-bienvenida-subtitulo {
+    font-size: 24px;
+  }
+
+  .k-idioma-boton {
+    height: 66px;
+    font-size: 24px;
+    padding: 0 20px;
+  }
+
+  .k-salvapantallas-toca {
+    bottom: 32px;
+    padding: 14px 26px;
+    font-size: 22px;
+  }
+
+  .k-inicio-top {
+    padding: 16px;
+  }
+
+  .k-inicio-logo {
+    height: 28px;
+  }
+
+  .k-inicio-centro {
+    gap: 24px;
+    padding: 0 16px;
+  }
+
+  .k-inicio-titulo {
+    font-size: 44px;
+  }
+
+  .k-servicios {
+    gap: 14px;
+  }
+
+  .k-servicio {
+    height: 190px;
+  }
+
+  .k-servicio-foto {
+    height: calc(100% - 110px);
+  }
+
+  .k-servicio-texto {
+    padding: 18px 20px;
+  }
+
+  .k-servicio-titulo {
+    font-size: 34px;
+  }
+
+  .k-inicio-pie {
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .k-personalizar-hero {
+    height: 160px;
+  }
+
+  /* Caja: productos arriba, ticket debajo, y una barra fija con el total
+     que lleva al ticket. */
+  .caja-pos-layout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding-bottom: 64px;
+  }
+
+  .caja-ticket-panel {
+    width: auto;
+  }
+
+  .caja-barra-movil {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    background: #1f2933;
+    color: #fff;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.18);
+  }
+
+  .caja-barra-movil-resumen strong {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.4rem;
+  }
+
+  .caja-barra-movil button {
+    height: 44px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: #e9702f;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+}
+
+/* ---- Horizontal (poca altura) ---- */
+@media (orientation: landscape) and (max-height: 600px) {
+  .k-categorias {
+    padding: 12px 16px;
+  }
+
+  .k-categorias-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .k-categoria {
+    height: 140px;
+  }
+
+  .k-menu {
+    gap: 12px;
+    padding: 10px 14px;
+  }
+
+  .k-menu-area {
+    gap: 10px;
+  }
+
+  .k-productos {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .k-carrito {
+    width: 280px;
+  }
+
+  .k-total-fila {
+    font-size: 13px;
+    padding: 1px 0;
+  }
+
+  .k-total-importe {
+    font-size: 26px;
+  }
+
+  .k-carrito-totales .k-boton-confirmar {
+    height: 46px;
+    margin-top: 8px;
+    font-size: 18px;
+  }
+
+  .k-hint {
+    display: none;
+  }
+
+  .k-bienvenida-panel {
+    margin: 0 auto;
+    max-width: calc(100% - 24px);
+    padding: 18px 24px 20px;
+    gap: 14px;
+    border-radius: 20px;
+  }
+
+  .k-bienvenida-logo {
+    width: 220px;
+    margin-left: -8px;
+  }
+
+  .k-bienvenida-titulo {
+    font-size: 32px;
+  }
+
+  .k-bienvenida-subtitulo {
+    margin-top: 4px;
+    font-size: 20px;
+  }
+
+  .k-bienvenida-idiomas {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .k-idioma-boton {
+    flex: 1;
+    height: 54px;
+    font-size: 22px;
+    padding: 0 16px;
+  }
+
+  .k-salvapantallas-toca {
+    bottom: 16px;
+    padding: 12px 26px;
+    font-size: 24px;
+  }
+
+  .k-inicio-top {
+    padding: 10px 20px;
+  }
+
+  .k-inicio-logo {
+    height: 26px;
+  }
+
+  .k-inicio-centro {
+    gap: 14px;
+    padding: 0 20px;
+  }
+
+  .k-inicio-titulo {
+    font-size: 34px;
+  }
+
+  .k-servicios {
+    gap: 14px;
+  }
+
+  .k-servicio {
+    height: 170px;
+  }
+
+  .k-servicio-foto {
+    top: 10px;
+    height: calc(100% - 92px);
+  }
+
+  .k-servicio-texto {
+    padding: 14px 18px;
+  }
+
+  .k-servicio-titulo {
+    font-size: 28px;
+  }
+
+  .k-servicio-sub {
+    font-size: 14px;
+  }
+
+  .k-inicio-pie {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .k-espera-pill {
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  .k-personalizar-hero {
+    height: 110px;
+  }
+
+  .caja-ticket-panel {
+    width: 300px;
+  }
+}

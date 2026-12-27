@@ -1079,6 +1079,25 @@ export default function Caja() {
               </button>
             </div>
           </aside>
+
+          {/* Solo en el móvil en vertical (ver "Móvil" en styles.css): el
+              ticket queda debajo de los productos, así que esta barra fija
+              enseña el total y lleva hasta él. */}
+          {items.length > 0 && (
+            <div className="caja-barra-movil">
+              <span className="caja-barra-movil-resumen">
+                {items.reduce((acc, i) => acc + i.cantidad, 0)} uds · <strong>{total.toFixed(2)} €</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  document.querySelector(".caja-ticket-panel")?.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
+              >
+                Ver ticket
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="card-caja card-caja-form estado-cerrado">
