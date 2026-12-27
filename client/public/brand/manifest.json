@@ -13,7 +13,7 @@
       "auto"
     ]
   },
-  "orientation": "landscape",
+  "orientation": "any",
   "background_color": "#1f2933",
   "theme_color": "#1f2933",
   "icons": [
