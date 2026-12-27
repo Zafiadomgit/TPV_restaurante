@@ -5159,7 +5159,7 @@ h4,
    vertical y en horizontal). Todo va dentro de media queries que el kiosco
    (1280 px o más, pantalla alta) nunca cumple, así que allí no cambia nada:
    - vertical: hasta 767 px de ancho;
-   - horizontal: pantalla apaisada de 600 px de alto o menos.
+   - horizontal: pantalla apaisada de 500 px de alto o menos.
    Va al final del archivo para ganar a las reglas anteriores.
    ========================================================================== */
 
@@ -5170,7 +5170,7 @@ h4,
 }
 
 /* ---- Común a vertical y horizontal ---- */
-@media (max-width: 767px), (orientation: landscape) and (max-height: 600px) {
+@media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
   /* Barra del personal: que quepa sin desbordar; el menú se desliza de
      lado si no cabe. */
   .topbar {
@@ -5305,11 +5305,42 @@ h4,
     padding-bottom: 4px;
   }
 
+  .k-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .k-chips {
+    scrollbar-width: none;
+  }
+
   .k-chip {
     flex: none;
     white-space: nowrap;
     padding: 8px 14px;
     font-size: 14px;
+  }
+
+  /* Aviso "✓ X añadido": más pequeño y por encima de la barra del total. */
+  .k-toast-anadido {
+    bottom: 76px;
+    width: -webkit-max-content;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    gap: 10px;
+    padding: 8px 18px 8px 8px;
+    border-radius: 16px;
+    font-size: 16px;
+  }
+
+  .k-toast-anadido-foto {
+    width: 48px;
+    height: 38px;
+  }
+
+  .k-toast-anadido-check {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
   }
 
   .k-productos {
@@ -5770,7 +5801,7 @@ h4,
 }
 
 /* ---- Horizontal (poca altura) ---- */
-@media (orientation: landscape) and (max-height: 600px) {
+@media (orientation: landscape) and (max-height: 500px) {
   .k-categorias {
     padding: 12px 16px;
   }
@@ -5791,6 +5822,19 @@ h4,
 
   .k-menu-area {
     gap: 10px;
+  }
+
+  /* Las categorías se quedan a la vista al bajar por los productos. */
+  .k-chips {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--k-fondo);
+  }
+
+  .k-toast-anadido {
+    bottom: 16px;
   }
 
   .k-productos {

@@ -597,7 +597,14 @@ export default function Order() {
                 key={cat.categoria}
                 type="button"
                 className={`k-chip ${categoriaActiva === cat.categoria ? "activo" : ""}`}
-                onClick={() => setCategoriaActiva(cat.categoria)}
+                onClick={() => {
+                  setCategoriaActiva(cat.categoria);
+                  // En el móvil en vertical toda la pantalla se desliza:
+                  // al cambiar de categoría se vuelve arriba para ver sus
+                  // productos. En el kiosco .k-menu no se desliza (no-op).
+                  const zona = document.querySelector(".k-menu");
+                  if (zona && zona.scrollTop > 0) zona.scrollTop = 0;
+                }}
               >
                 {conIdioma(cat.categoria, cat.categoriaEn, idioma)}
               </button>
