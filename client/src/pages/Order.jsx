@@ -597,7 +597,14 @@ export default function Order() {
                 key={cat.categoria}
                 type="button"
                 className={`k-chip ${categoriaActiva === cat.categoria ? "activo" : ""}`}
-                onClick={() => setCategoriaActiva(cat.categoria)}
+                onClick={() => {
+                  setCategoriaActiva(cat.categoria);
+                  // En el móvil en vertical toda la pantalla se desliza:
+                  // al cambiar de categoría se vuelve arriba para ver sus
+                  // productos. En el kiosco .k-menu no se desliza (no-op).
+                  const zona = document.querySelector(".k-menu");
+                  if (zona && zona.scrollTop > 0) zona.scrollTop = 0;
+                }}
               >
                 {conIdioma(cat.categoria, cat.categoriaEn, idioma)}
               </button>
@@ -637,6 +644,27 @@ export default function Order() {
           enviando={enviando}
         />
       </div>
+
+      {/* Solo en el móvil en vertical (ver "Móvil" en styles.css): ahí el
+          pedido queda debajo de los productos, así que esta barra fija
+          enseña el total y lleva hasta él. En el kiosco no se muestra. */}
+      {items.length > 0 && (
+        <div className="k-barra-pedido k-barra-pedido--movil">
+          <div className="k-barra-pedido-resumen">
+            <span className="k-mono-etiqueta">
+              {unidadesEnCarrito} {t(idioma, "productos")}
+            </span>
+            <span className="k-barra-pedido-total">{formatEuros(total)}</span>
+          </div>
+          <button
+            type="button"
+            className="k-boton-principal"
+            onClick={() => document.querySelector(".k-carrito")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          >
+            {t(idioma, "verMiPedido")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
